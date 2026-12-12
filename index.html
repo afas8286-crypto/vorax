@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="پنل مدیریت و پایش VØRAX">
+<title>VØRAX | مرکز کنترل</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="صفحه اصلی VØRAX"><span class="orb">V</span><span><strong>VØRAX</strong><small>CONTROL CENTER · 0.9.4</small></span></a>
+  <div class="top-actions"><span class="env"><i></i> محیط توسعه</span><button id="refresh" class="icon-button" type="button" aria-label="تازه‌سازی وضعیت" title="تازه‌سازی">↻</button></div>
+</header>
+<main>
+  <section class="welcome">
+    <div><p class="eyebrow">مرکز فرماندهی</p><h1>همه‌چیز، یک‌جا و روشن.</h1><p class="intro">وضعیت سرویس، اتصال بله و ابزارهای مدیریتی را از این صفحه بررسی کن.</p></div>
+    <div class="health-card"><span class="health-light" id="healthLight"></span><div><strong id="healthTitle">در حال بررسی سرویس…</strong><small id="healthDetail">هنوز نتیجهٔ سلامت دریافت نشده است.</small></div></div>
+  </section>
+
+  <nav class="quick-nav" aria-label="دسترسی سریع">
+    <a href="#overview">نمای کلی</a><a href="#commands">فرمان‌ها</a><a href="#bale">اتصال بله</a><a href="#audio-studio">استودیوی صدا</a><a href="#privacy">حریم خصوصی</a><a href="#diagnostics">عیب‌یابی</a>
+  </nav>
+
+  <section id="overview" class="section-block">
+    <div class="section-title"><div><p class="eyebrow">OVERVIEW</p><h2>نمای کلی سامانه</h2></div><span class="muted" id="lastUpdated">هنوز به‌روزرسانی نشده</span></div>
+    <div class="overview-grid">
+      <article class="summary-card"><span class="summary-icon">⌘</span><div><small>هسته و API</small><strong id="apiSummary">در حال بررسی</strong><p>پاسخ سرویس و پایگاه داده</p></div></article>
+      <article class="summary-card"><span class="summary-icon">◈</span><div><small>ربات بله</small><strong id="baleSummary">تأیید نشده</strong><p>وضعیت تنظیمات اتصال</p></div></article>
+      <article class="summary-card"><span class="summary-icon">✳</span><div><small>بازی‌ها و گروه</small><strong>۲۴ فعالیت گروهی</strong><p>دوز دکمه‌ای، سنگ‌کاغذقیچی، بازی‌ها و امتیازها</p></div></article>
+    </div>
+    <article class="panel"><div class="section-title"><div><p class="eyebrow">CAPABILITY MAP</p><h3>وضعیت دقیق قابلیت‌ها</h3></div><button id="refreshCaps" class="button secondary" type="button">به‌روزرسانی</button></div><p class="section-note">وضعیت‌ها از سرور خوانده می‌شوند؛ «آماده» با «آزمایش‌شده در بله» یکسان نیست.</p><div id="caps" class="cap-list" aria-live="polite">در حال دریافت اطلاعات…</div></article>
+  </section>
+
+  <section id="commands" class="section-block">
+    <div class="section-title"><div><p class="eyebrow">BOT QUICK GUIDE</p><h2>راهنمای سریع فرمان‌ها</h2></div><span class="tag">۲۴ فعالیت گروهی</span></div>
+    <article class="panel">
+      <p>فرمان موردنظرت را جست‌وجو کن و با یک لمس کپی کن؛ سپس آن را در گفتگوی ربات یا گروه بله بفرست.</p>
+      <label class="field-label" for="commandSearch">جست‌وجوی فرمان یا کاربرد</label>
+      <input id="commandSearch" type="search" placeholder="مثلاً دوز، تیم، معما، رتبه…" autocomplete="off">
+      <div id="commandGrid" class="command-grid">
+        <button class="command-item" type="button" data-command="/شروع" data-search="شروع آغاز ربات"><strong>/شروع</strong><span>شروع کار با ربات</span></button>
+        <button class="command-item" type="button" data-command="/راهنما" data-search="راهنما فهرست دستورها کمک"><strong>/راهنما</strong><span>فهرست کامل فرمان‌ها</span></button>
+        <button class="command-item" type="button" data-command="/وضعیت" data-search="وضعیت قابلیت ها"><strong>/وضعیت</strong><span>وضعیت قابلیت‌های ربات</span></button>
+        <button class="command-item" type="button" data-command="/دوز" data-search="دوز بازی دونفره دکمه"><strong>/دوز</strong><span>بازی دونفرهٔ دکمه‌ای</span></button>
+        <button class="command-item" type="button" data-command="/سنگ-کاغذ-قیچی" data-search="سنگ کاغذ قیچی بازی دکمه"><strong>/سنگ-کاغذ-قیچی</strong><span>بازی دکمه‌ای با ربات</span></button>
+        <button class="command-item" type="button" data-command="/تاس" data-search="تاس عدد تصادفی"><strong>/تاس</strong><span>تاس مجازی بدون شرط</span></button>
+        <button class="command-item" type="button" data-command="/تیم آوا،باران،سارا،مینا" data-search="تیم تقسیم گروه افراد"><strong>/تیم نام‌ها</strong><span>تقسیم تصادفی اعضا به دو تیم</span></button>
+        <button class="command-item" type="button" data-command="/نوبت-تصادفی آوا،باران،سارا" data-search="نوبت ترتیب تصادفی"><strong>/نوبت-تصادفی نام‌ها</strong><span>تعیین ترتیب نوبت افراد</span></button>
+        <button class="command-item" type="button" data-command="/پانتومیم" data-search="پانتومیم اجرا نمایش"><strong>/پانتومیم</strong><span>گرفتن موضوع اجرا</span></button>
+        <button class="command-item" type="button" data-command="/سؤال-گروه" data-search="سوال گفتگو موضوع"><strong>/سؤال-گروه</strong><span>موضوع گفت‌وگوی جمعی</span></button>
+        <button class="command-item" type="button" data-command="/داستان" data-search="داستان گروهی نوشتن"><strong>/داستان</strong><span>شروع داستان گروهی</span></button>
+        <button class="command-item" type="button" data-command="/چالش-کلمه" data-search="چالش کلمه واژه حروف"><strong>/چالش-کلمه</strong><span>مرتب‌کردن حروف واژه</span></button>
+        <button class="command-item" type="button" data-command="/ایموجی" data-search="ایموجی حدس تصویر"><strong>/ایموجی</strong><span>حدس ترکیب ایموجی</span></button>
+        <button class="command-item" type="button" data-command="/ریاضی-سریع" data-search="ریاضی محاسبه سوال"><strong>/ریاضی-سریع</strong><span>چالش محاسباتی</span></button>
+        <button class="command-item" type="button" data-command="/دانستنی" data-search="دانستنی اطلاعات حقیقت"><strong>/دانستنی</strong><span>نمایش یک دانستنی کوتاه</span></button>
+        <button class="command-item" type="button" data-command="/انرژی" data-search="انرژی انگیزه پیام مثبت"><strong>/انرژی</strong><span>پیام مثبت کوتاه</span></button>
+        <button class="command-item" type="button" data-command="/این-یا-اون" data-search="انتخاب دو گزینه"><strong>/این-یا-اون</strong><span>انتخاب بین دو گزینه</span></button>
+        <button class="command-item" type="button" data-command="/حدس-حیوان" data-search="حیوان حدس سرنخ"><strong>/حدس-حیوان</strong><span>حدس حیوان از روی سرنخ</span></button>
+        <button class="command-item" type="button" data-command="/موضوع-نقاشی" data-search="نقاشی طراحی ایده"><strong>/موضوع-نقاشی</strong><span>گرفتن ایدهٔ نقاشی</span></button>
+        <button class="command-item" type="button" data-command="/جمله-ناقص" data-search="جمله نوشتن کامل"><strong>/جمله-ناقص</strong><span>کامل‌کردن جمله</span></button>
+        <button class="command-item" type="button" data-command="/اسم-کشور" data-search="کشور زنجیره جغرافیا"><strong>/اسم-کشور</strong><span>زنجیرهٔ نام کشورها</span></button>
+        <button class="command-item" type="button" data-command="/کلمه-زنجیره" data-search="کلمه واژه زنجیره"><strong>/کلمه-زنجیره</strong><span>ادامهٔ زنجیرهٔ واژه‌ها</span></button>
+        <button class="command-item" type="button" data-command="/چیستان-سریع" data-search="چیستان معما"><strong>/چیستان-سریع</strong><span>چیستان کوتاه</span></button>
+        <button class="command-item" type="button" data-command="/حافظه-کوتاه" data-search="حافظه تمرین یادآوری"><strong>/حافظه-کوتاه</strong><span>تمرین حافظه</span></button>
+        <button class="command-item" type="button" data-command="/تمرین-تمرکز" data-search="تمرکز تمرین"><strong>/تمرین-تمرکز</strong><span>تمرین تمرکز کوتاه</span></button>
+        <button class="command-item" type="button" data-command="/ایده-گروهی" data-search="ایده همکاری گروه"><strong>/ایده-گروهی</strong><span>مأموریت همکاری گروهی</span></button>
+        <button class="command-item" type="button" data-command="/نقش-بازی" data-search="نقش بازی نمایش"><strong>/نقش-بازی</strong><span>گفت‌وگوی نمایشی دوستانه</span></button>
+        <button class="command-item" type="button" data-command="/نظرسنجی-متنی" data-search="نظرسنجی رای انتخاب"><strong>/نظرسنجی-متنی</strong><span>نظرسنجی ساده با پیام</span></button>
+        <button class="command-item" type="button" data-command="/آزمون ۱" data-search="آزمون امتیاز xp سوال"><strong>/آزمون ۱</strong><span>شروع آزمون امتیازی</span></button>
+        <button class="command-item" type="button" data-command="/معما ۱" data-search="معما چیستان امتیاز"><strong>/معما ۱</strong><span>شروع معمای امتیازی</span></button>
+        <button class="command-item" type="button" data-command="/رتبه" data-search="رتبه امتیاز سطح xp"><strong>/رتبه</strong><span>نمایش امتیاز و سطح خودت</span></button>
+        <button class="command-item" type="button" data-command="/برترین‌ها" data-search="برترین ها رتبه بندی جدول"><strong>/برترین‌ها</strong><span>جدول رتبه‌بندی همین گفتگو</span></button>
+        <button class="command-item" type="button" data-command="/قوانین" data-search="قوانین گروه"><strong>/قوانین</strong><span>نمایش قوانین ثبت‌شدهٔ گروه</span></button>
+      </div>
+      <p id="commandFeedback" class="feedback" role="status" aria-live="polite">برای کپی، یکی از فرمان‌ها را لمس کن.</p>
+    </article>
+  </section>
+
+  <section id="bale" class="section-block">
+    <div class="section-title"><div><p class="eyebrow">BALE CONNECTION</p><h2>اتصال ربات بله</h2></div><span class="tag warn">نیازمند کلید مدیریت</span></div>
+    <article class="panel">
+      <p>توکن ربات و راز وب‌هوک را فقط در متغیرهای محیطی میزبان نگه دار. این پنل هیچ‌کدام را درخواست یا نمایش نمی‌دهد.</p>
+      <label class="field-label" for="adminKey">کلید مدیریت پنل</label>
+      <input id="adminKey" type="password" autocomplete="current-password" placeholder="کلید مدیریت را وارد کن">
+      <div class="button-row"><button id="verifyBot" class="button" type="button">بررسی توکن ربات</button><button id="setWebhook" class="button secondary" type="button">ثبت وب‌هوک HTTPS</button></div>
+      <p id="botMsg" class="feedback" role="status" aria-live="polite">برای عملیات مدیریتی، کلید معتبر لازم است.</p>
+    </article>
+  </section>
+
+  <section id="audio-studio" class="section-block">
+    <div class="section-title"><div><p class="eyebrow">VOICE STUDIO</p><h2>استودیوی تولید صدا</h2></div><span class="tag warn">نیازمند FAL_KEY</span></div>
+    <article class="panel">
+      <p>متن فارسی را به گفتار مصنوعی تبدیل کن. کلید سرویس فقط روی سرور می‌ماند؛ هر بار ساخت صدا ممکن است هزینهٔ سرویس داشته باشد.</p>
+      <label class="field-label" for="ttsText">متن موردنظر (حداکثر ۱۲۰۰ نویسه)</label>
+      <textarea id="ttsText" rows="4" maxlength="1200" placeholder="متن فارسی را اینجا بنویس…"></textarea>
+      <div class="form-grid voice-options">
+        <label class="field"><span>نوع صدای مصنوعی</span><select id="ttsVoice">
+          <optgroup label="صدای زنانه"><option>Rachel</option><option>Aria</option><option>Sarah</option><option>Laura</option><option>Charlotte</option><option>Alice</option><option>Matilda</option><option>Lily</option></optgroup>
+          <optgroup label="صدای مردانه"><option>Roger</option><option>Charlie</option><option>George</option><option>Liam</option><option>Will</option><option>Eric</option><option>Chris</option><option>Brian</option><option>Daniel</option></optgroup>
+        </select></label>
+        <label class="field"><span>ثبات لحن: <output id="ttsStabilityValue">۰٫۵</output></span><input id="ttsStability" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+      </div>
+      <div class="button-row"><button id="generateTTS" class="button" type="button">ساخت فایل صوتی</button></div>
+      <p id="ttsMessage" class="feedback" role="status" aria-live="polite">برای تولید صدا، کلید مدیریت و FAL_KEY معتبر لازم است.</p>
+      <div id="ttsResult" class="tts-result" hidden></div>
+      <p class="section-note">این نسخه تبدیل متن به گفتار با صداهای ازپیش‌ساخته را انجام می‌دهد؛ شبیه‌سازی صدای افراد واقعی، تبدیل ویس و تماس زنده در آن وجود ندارد. لینک فایل خروجی روی میزبان سرویس صدا نگهداری می‌شود و ممکن است دائمی نباشد.</p>
+    </article>
+  </section>
+
+  <section id="privacy" class="section-block">
+    <div class="section-title"><div><p class="eyebrow">PRIVACY</p><h2>تنظیم رضایت پردازش</h2></div></div>
+    <article class="panel">
+      <p>این بخش فقط ترجیحات پردازش رسانهٔ متعلق به خودت را ثبت می‌کند؛ فعال بودن این گزینه‌ها به‌معنی نصب یا اتصال موتور پردازش نیست.</p>
+      <div class="form-grid">
+        <label class="field"><span>شناسهٔ محلی</span><input id="user" minlength="3" maxlength="100" autocomplete="off" placeholder="مثلاً vorax-user-01"></label>
+        <div class="field-actions"><button id="loadConsent" class="button secondary" type="button">خواندن تنظیمات ذخیره‌شده</button></div>
+      </div>
+      <div class="toggle-list">
+        <label class="toggle"><input type="checkbox" id="audio"><span><strong>پردازش صدای خودم</strong><small>اجازهٔ ذخیرهٔ ترجیح پردازش صدا</small></span></label>
+        <label class="toggle"><input type="checkbox" id="avatar"><span><strong>پردازش تصویر خودم</strong><small>اجازهٔ ذخیرهٔ ترجیح پردازش تصویر</small></span></label>
+      </div>
+      <div class="button-row"><button id="save" class="button" type="button">ذخیرهٔ رضایت</button><button id="revoke" class="button danger" type="button">لغو و حذف رضایت</button></div>
+      <p id="msg" class="feedback" role="status" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <section id="diagnostics" class="section-block">
+    <div class="section-title"><div><p class="eyebrow">DIAGNOSTICS</p><h2>عیب‌یابی و سلامت</h2></div></div>
+    <article class="panel">
+      <p>گزارش فقط وضعیت پیکربندی را نشان می‌دهد و هیچ مقدار محرمانه‌ای را برنمی‌گرداند.</p>
+      <button id="diagnosticsButton" class="button secondary" type="button">اجرای بررسی کامل</button>
+      <div id="diagnosticsResult" class="diagnostic-list" aria-live="polite"><span class="muted">برای شروع، کلید مدیریت را وارد کن.</span></div>
+    </article>
+  </section>
+  <footer><span>VØRAX</span><span>نسخهٔ توسعه · وضعیت واقعی، بدون ادعای آزمایش‌نشده</span></footer>
+</main>
+<script src="/static/app.js" defer></script>
+</body></html>

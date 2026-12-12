@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: vorax
+    runtime: docker
+    plan: starter
+    region: virginia
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_VERSION
+        value: 0.9.5
+      - key: DATABASE_PATH
+        value: /var/data/vorax.db
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: BALE_BOT_TOKEN
+        sync: false
+      - key: BALE_WEBHOOK_SECRET
+        generateValue: true
+      - key: BALE_WEBHOOK_URL
+        sync: false
+    disk:
+      name: vorax-data
+      mountPath: /var/data
+      sizeGB: 1
